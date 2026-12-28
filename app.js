@@ -37,6 +37,7 @@ function decodeIdentifier(original,line){
 function decodeLlp(value,line,original){
   const errors=[];
   if (!/^[A-Z]{3}-\d{4}$/.test(value)) errors.push('LLPIN must contain exactly three letters, a hyphen and four digits (for example AAA-1234).');
+  return {line,input:original,valid:errors.length===0,entity:'LLP',listing:'Not applicable',industry:'Not encoded in LLPIN',state:'Not encoded in LLPIN',year:'Not encoded in LLPIN',type:'Limited Liability Partnership',roc:'Not encoded in LLPIN',errors};
 }
 function decodeCin(value,line,original){
   const errors=[];
@@ -72,5 +73,16 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function resultsAsText(){return ['Identifier\tResult\tEntity\tListing\tIndustry / NIC\tState / jurisdiction\tYear\tCompany type\tROC serial\tErrors',...lastResults.map(r=>[r.input,r.valid?'Format valid':'Invalid',r.entity,r.listing,r.industry,r.state,r.year,r.type,r.roc,r.errors.join('; ')].join('\t'))].join('\n');}
 function fallbackCopy(text){const el=document.createElement('textarea');el.value=text;document.body.appendChild(el);el.select();document.execCommand('copy');el.remove();}
 function flashButton(id,label){const b=document.getElementById(id),old=b.textContent;b.textContent=label;setTimeout(()=>b.textContent=old,1800);}
-const safe=v=>/^[=+\-@]/.test(v)?`'${v}`:v;
-const csv=[cols,...rows].map(row=>row.map(v=>`"${safe(String(v??'')).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+function downloadCsv(){
+  const cols=['Identifier','Format status','Entity','Listing','Industry / NIC','State / jurisdiction','Year','Company type','ROC serial','Errors'];
+  const rows=lastResults.map(r=>[r.input,r.valid?'Format valid':'Invalid',r.entity,r.listing,r.industry,r.state,r.year,r.type,r.roc,r.errors.join('; ')]);
+  const safe=v=>/^[=+\-@]/.test(v)?`'${v}`:v;
+  const csv=[cols,...rows].map(row=>row.map(v=>`"${safe(String(v??'')).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='filesure-identifier-checks.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
