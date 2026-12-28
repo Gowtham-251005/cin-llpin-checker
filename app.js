@@ -35,10 +35,8 @@ function decodeIdentifier(original,line){
   return {line,input:original,valid:false,entity:'Unrecognised',listing:'—',industry:'—',state:'—',year:'—',type:'—',roc:'—',errors:[`Expected a 21-character CIN (starts with L or U) or an LLPIN in the format AAA-1234. Received ${value.length} characters.`]};
 }
 function decodeLlp(value,line,original){
-  const normalized=value.includes('-')?value:`${value.slice(0,3)}-${value.slice(3)}`;
   const errors=[];
   if (!/^[A-Z]{3}-\d{4}$/.test(value)) errors.push('LLPIN must contain exactly three letters, a hyphen and four digits (for example AAA-1234).');
-  return {line,input:original,normalized,valid:errors.length===0,entity:'LLP',listing:'Not applicable',industry:'Not encoded in LLPIN',state:'Not encoded in LLPIN',year:'Not encoded in LLPIN',type:'Limited Liability Partnership',roc:'Not encoded in LLPIN',errors};
 }
 function decodeCin(value,line,original){
   const errors=[];
