@@ -66,7 +66,7 @@ For legal or due-diligence decisions, confirm the identifier and current master 
 - [MoSPI — CIN ownership-code reference](https://www.mospi.gov.in/sites/default/files/publication_reports/instruction_for_filling_part-I-II_ASI_Schd16-17.pdf)
 
 ## AI assistance disclosure
-AI assistance was used during development. Add genuine, unedited Markdown exports of the actual AI conversations used for this project to `ai-chats/`. Do not fabricate or reconstruct chat transcripts.
+AI assistance was used during development. Conversation exports are in ai-chats/.
 
 ### Registration-jurisdiction aliases
 The two-letter segment is more precisely a registration-jurisdiction / ROC code than a timeless state abbreviation. The decoder recognises jurisdiction codes including `PN` (RoC Pune), `TZ` (RoC Coimbatore), `MR` (RoC Mumbai-II), `ME` (RoC Nagpur), `UW` (RoC Uttar Pradesh-II), `DC` (RoC Delhi-II) and `WR` (RoC Kolkata-II), and maps each to its associated state. New and legacy codes can coexist in records. See [current code context](https://www.indiafilings.com/learn/cin-number-meaning) and the [MCA company master-data portal](https://mcacdm.nic.in/company-master-details).
