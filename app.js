@@ -30,7 +30,7 @@ function runCheck(){
 }
 function decodeIdentifier(original,line){
   const value=original.toUpperCase();
-  if (/^[A-Z]{1,6}-?\d{1,8}$/.test(value)) return decodeLlp(value,line,original);
+  if (/^[A-Z]{3}-?\d{1,8}$/.test(value)) return decodeLlp(value,line,original);
   if (/^[LU]/.test(value) || value.length===21) return decodeCin(value,line,original);
   return {line,input:original,valid:false,entity:'Unrecognised',listing:'—',industry:'—',state:'—',year:'—',type:'—',roc:'—',errors:[`Expected a 21-character CIN (starts with L or U) or an LLPIN in the format AAA-1234. Received ${value.length} characters.`]};
 }
